@@ -1,10 +1,23 @@
-# funcoes/utilitarios.py
+﻿# funcoes/utilitarios.py
 import webbrowser
 from openpyxl.styles import Font
 import customtkinter as ctk
 from config import *
 
 tema_escuro = False
+
+
+def sanitizar_nome_arquivo(nome):
+    """Remove caracteres invalidos para nomes de arquivo no Windows."""
+    if not nome:
+        return "EMPRESA_DESCONHECIDA"
+    caracteres_invalidos = '<>:"/\|?*'
+    for ch in caracteres_invalidos:
+        nome = nome.replace(ch, "")
+    nome = "".join(c for c in nome if ord(c) >= 32)
+    nome = nome.strip().strip(".")
+    return nome if nome else "EMPRESA_DESCONHECIDA"
+
 
 # ----------------------- Rodapé -----------------------
 def rodape(wb, ws, caminho_excel):

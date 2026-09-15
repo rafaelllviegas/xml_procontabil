@@ -3,7 +3,7 @@ from PIL import Image
 import customtkinter as ctk
 import sys, os
 
-versao = "2.4.4"
+versao = "2.4.5"
 
 #--------------------------------------------------
 

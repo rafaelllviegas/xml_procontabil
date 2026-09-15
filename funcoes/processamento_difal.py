@@ -1,4 +1,4 @@
-# funcoes/processamento_difal.py
+﻿# funcoes/processamento_difal.py
 import os
 import xml.etree.ElementTree as ET
 import pandas as pd
@@ -7,6 +7,7 @@ from datetime import datetime
 from openpyxl import load_workbook
 from openpyxl.styles import Alignment, Font, PatternFill, Border, Side
 from funcoes.logs import registrar_log
+from funcoes.utilitarios import sanitizar_nome_arquivo
 
 
 def selecionar_pasta(pasta, atualizar_progresso=None):
@@ -31,8 +32,7 @@ def selecionar_pasta(pasta, atualizar_progresso=None):
 
             if not nome_empresa_xml:
                 nome_empresa_xml = root.findtext(".//ns:dest/ns:xNome", namespaces=ns)
-                if not nome_empresa_xml:
-                    nome_empresa_xml = "EMPRESA_DESCONHECIDA"
+                nome_empresa_xml = sanitizar_nome_arquivo(nome_empresa_xml)
 
             nNF = root.findtext(".//ns:nNF", namespaces=ns)
             dhEmi = root.findtext(".//ns:dhEmi", namespaces=ns)
@@ -161,7 +161,6 @@ def selecionar_pasta(pasta, atualizar_progresso=None):
     azul_claro = PatternFill(
         start_color="FFA3DBFF", end_color="FFA3DBFF", fill_type="solid"
     )
-
     negrito_central = Font(bold=True)
     alinhado_centro = Alignment(horizontal="center", vertical="center")
 
@@ -186,7 +185,7 @@ def selecionar_pasta(pasta, atualizar_progresso=None):
         c.alignment = alinhado_centro
         c.border = borda_padrao
 
-        wb.save(caminho_excel)
+    wb.save(caminho_excel)
 
     # Atualiza progresso para 100%
     if atualizar_progresso:
